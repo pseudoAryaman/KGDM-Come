@@ -147,12 +147,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       opacity: 0;
       transform: translateY(20px);
       transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
-      transition-delay: var(--reveal-delay, 0ms);
+      transition-delay: 0ms;
       will-change: opacity, transform;
     }
     [data-reveal].is-revealed {
       opacity: 1;
       transform: translateY(0);
+      transition-delay: var(--reveal-delay, 0ms);
       will-change: auto;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -227,7 +228,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Left 6 cols: BBC Lead Cover Story -->
           <article data-reveal class="group lg:col-span-6 flex flex-col gap-gutter-md">
             <a href="#lead-story" class="block overflow-hidden bg-light-surface-container">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBm8S6UE6GFkeptnPcQpYtoEsH8mfTvlwRq_ngVhwhjoSvlxl72IOewF0YB_H9p_30IvsfZy5nBmX9ICs1XUrN6f__uF2BWo3PxEB8xs0e6dXIeswGarE1U-775g0wCuup7m0d6VWxZjk0doRKOS0v0MrDBHRUaghta_S4w9iHes4FaoZgs1nG-LESQmMZSUSOTqDnSmnpJ9mA0xTJ75rm447DTtkVLnyAvREqF8C4i1qFpC1_kvTJNUoDzDMXouA" alt="Sunlit stone cathedral interior during an intimate acoustic worship gathering" class="w-full h-[360px] object-cover group-hover:scale-[1.02] transition-transform duration-media-hover ease-media-hover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAxqdroUrlOqCVKieBOvBthHxm26Rl-Hk3tvndAQOTwBJfig5yxU9eU5TEKIMp6uUbB-d1P3ZeTus-yox-WFoh7HnSG-a9CWHpB_2ZLdapF7uenFaUaCGZPP0whNvSP4izRvuaSmvUNVFvxhR5Z4a27bnZG19cMnSJ6Ua9yjUt5dAfIr_lm96qKVmuUPgfHzvA9NkXiGl1dEx2I4BbTV2dEBj2IYv74abEvTqPXA7rvK8p5YjuujJxwLIzZ1id-UA" alt="Sunlit stone cathedral interior during an intimate acoustic worship gathering" class="w-full h-[360px] object-cover group-hover:scale-[1.02] transition-transform duration-media-hover ease-media-hover">
             </a>
             <div class="flex items-center gap-gutter-sm">
               <span class="font-label text-label-md uppercase text-light-secondary" data-design-text-token="label-md">Gospel</span>
@@ -341,7 +342,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <article data-reveal style="--reveal-delay: 100ms" class="group flex flex-col gap-gutter-sm">
               <a href="#session-vespers" class="block w-full h-52 bg-light-primary overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBm8S6UE6GFkeptnPcQpYtoEsH8mfTvlwRq_ngVhwhjoSvlxl72IOewF0YB_H9p_30IvsfZy5nBmX9ICs1XUrN6f__uF2BWo3PxEB8xs0e6dXIeswGarE1U-775g0wCuup7m0d6VWxZjk0doRKOS0v0MrDBHRUaghta_S4w9iHes4FaoZgs1nG-LESQmMZSUSOTqDnSmnpJ9mA0xTJ75rm447DTtkVLnyAvREqF8C4i1qFpC1_kvTJNUoDzDMXouA" alt="Cathedral choir and upright piano" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-media-hover ease-media-hover">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAxqdroUrlOqCVKieBOvBthHxm26Rl-Hk3tvndAQOTwBJfig5yxU9eU5TEKIMp6uUbB-d1P3ZeTus-yox-WFoh7HnSG-a9CWHpB_2ZLdapF7uenFaUaCGZPP0whNvSP4izRvuaSmvUNVFvxhR5Z4a27bnZG19cMnSJ6Ua9yjUt5dAfIr_lm96qKVmuUPgfHzvA9NkXiGl1dEx2I4BbTV2dEBj2IYv74abEvTqPXA7rvK8p5YjuujJxwLIzZ1id-UA" alt="Cathedral choir and upright piano" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-media-hover ease-media-hover">
               </a>
               <div class="flex items-center gap-gutter-xs text-light-secondary-container pt-gutter-xs">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">headphones</span>
@@ -505,40 +506,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return;
       }
 
-      var observer = new IntersectionObserver(function (entries, obs) {
+      var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-revealed');
-            obs.unobserve(entry.target);
+          } else {
+            entry.target.classList.remove('is-revealed');
           }
         });
       }, {
         threshold: 0.08,
-        rootMargin: '0px 0px -32px 0px'
+        rootMargin: '0px 0px -24px 0px'
       });
-
-      function revealVisible() {
-        var threshold = window.innerHeight * 0.95;
-        revealItems.forEach(function (el) {
-          if (el.classList.contains('is-revealed')) return;
-          var rect = el.getBoundingClientRect();
-          if (rect.top < threshold) {
-            el.classList.add('is-revealed');
-            observer.unobserve(el);
-          }
-        });
-      }
 
       revealItems.forEach(function (el) {
         var rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.95) {
+        if (rect.bottom > 0 && rect.top < window.innerHeight * 0.95) {
           el.classList.add('is-revealed');
-        } else {
-          observer.observe(el);
         }
+        observer.observe(el);
       });
-
-      window.addEventListener('scroll', revealVisible, { passive: true });
     })();
   </script>
 
