@@ -101,6 +101,7 @@ globalThis.tailwind.config = {
         'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
         'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
       },
+      
       transitionDuration: {
         'state-change': '150ms',
         'media-hover': '300ms',
@@ -133,6 +134,38 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       direction: ltr;
       vertical-align: middle;
     }
+    html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip; /* preferred over hidden; falls back safely if needed */
+  overscroll-behavior: none; /* removes elastic bounce / jelly feel */
+  overscroll-behavior-x: none;
+  touch-action: pan-y; /* locks touch drag to vertical only */
+  -webkit-overflow-scrolling: auto;
+}
+
+/* Fallback for older Safari versions that don't fully honor overflow-x: clip */
+@supports not (overflow-x: clip) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Prevents any child section or element from pushing the page wider than 100% */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Optional: if you have a main wrapper div, keep it contained too */
+main,
+.page-wrapper {
+  width: 100%;
+  overflow-x: clip;
+}
     [hidden] { display: none !important; }
     main .group:hover h1 a,
     main .group:hover h2 a,
